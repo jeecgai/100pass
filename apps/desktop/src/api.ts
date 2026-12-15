@@ -94,10 +94,12 @@ export interface AuditReport {
   entries: { id: string; title: string; issues: Issue[] }[];
 }
 
-/** Source ids match the Rust `Source` enum; `null` means automatic detection. */
+/** Source ids match the Rust `Source` enum; `null` means automatic detection. The documents (pdf, excel, word,
+ *  text) are recognised from the file and never picked in the list. */
 export type ImportSource =
   | "onepassword" | "chrome" | "edge" | "apple" | "firefox" | "bitwarden" | "lastpass" | "dashlane"
-  | "keepass" | "protonpass" | "nordpass" | "enpass" | "keeper" | "roboform" | "other";
+  | "keepass" | "protonpass" | "nordpass" | "enpass" | "keeper" | "roboform" | "other"
+  | "pdf" | "excel" | "word" | "text";
 
 export type ConflictMode = "keep_both" | "update_password";
 
