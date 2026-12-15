@@ -176,6 +176,10 @@ export const api = {
   emptyTrash: () => invoke<number>("empty_trash"),
   history: (id: string) => invoke<Item[]>("item_history", { id }),
   tags: () => invoke<[string, number][]>("list_tags"),
+  /** Renames a tag on every item (a name that is already a tag merges the two); returns how many items changed. */
+  renameTag: (from: string, to: string) => invoke<number>("rename_tag", { from, to }),
+  /** Removes a tag from every item; the items stay. */
+  deleteTag: (tag: string) => invoke<number>("delete_tag", { tag }),
   totp: (id: string) => invoke<TotpCode>("item_totp", { id }),
   generatePassword: (options: PasswordOptions) => invoke<string>("generate_password", { options }),
   generatePassphrase: (words: number, separator: string) => invoke<string>("generate_passphrase", { words, separator }),
